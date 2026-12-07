@@ -1,0 +1,53 @@
+/* ส่วนที่ 8: หน้าแอดมิน (css/admin.css)
+   ตัวเลขสถิติ แถบสัดส่วน ตาราง */
+
+/* .stats = ตัวเลขสถิติ 4 อันเรียงกัน (มือถือ 2 อันต่อแถว) */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px;}
+
+/* ตัวเลขสถิติแต่ละอัน */
+.stat{--c:var(--mute);background:none;border:0;color:inherit;text-align:left;padding:24px 0 24px 24px;display:block;width:100%}
+
+/* อันแรกชิดซ้ายสุด */
+.stat:first-child{padding-left:0}
+
+/* ชี้เมาส์: ตัวเลขเปลี่ยนสีม่วง */
+button.stat:hover strong{color:var(--accent)}
+
+/* ชื่อสถิติ (เช่น ตรวจทั้งหมด) + จุดสี */
+.stat .k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+
+/* จุดสีกลม */
+.stat .k i{border-radius:50%;background:var(--c)}
+
+/* ตัวเลขสถิติ */
+.stat strong{display:block;line-height:1.1;margin-top:8px}
+
+/* มือถือ: ตัวเลขสถิติแถวละ 2 อัน */
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.stat{padding:20px 0 20px 20px}.stat:nth-child(odd){border-left:0}}
+
+/* .ratio = แถบสัดส่วนเสียงจริง/สังเคราะห์ */
+.ratio{display:flex;height:8px;gap:3px;margin-top:18px}
+
+/* แต่ละช่วงสีของแถบสัดส่วน */
+.ratio button{border:0;min-width:8px;border-radius:4px;padding:0}
+
+/* คำอธิบายใต้แถบสัดส่วน */
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:12px;color:var(--mute);font-size:14px}
+
+/* .tw = ครอบตาราง ให้เลื่อนซ้ายขวาได้เมื่อจอแคบ */
+.tw{overflow-x:auto}.tw table{min-width:720px}.tw td:first-child{white-space:nowrap}
+
+/* ตาราง: เต็มความกว้าง ตัวอักษร 15px */
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:640px}
+
+/* ช่องในตาราง: มีเส้นคั่นบน เว้นระยะ */
+th,td{text-align:left;padding:14px 12px 14px 0;border-top:1px solid var(--line);vertical-align:top}
+
+/* หัวตาราง: ตัวเล็ก สีจาง */
+th{border-top:0;color:var(--mute);font-weight:400;font-size:13px}
+
+/* เลขเกณฑ์ตัวใหญ่ในหน้าตั้งเกณฑ์ */
+.thbig{font-size:clamp(96px,22vw,140px);line-height:1;text-align:center;letter-spacing:-.04em}
+
+/* ข้อความสองฝั่งใต้เกณฑ์ */
+.zones{display:flex;justify-content:space-between;gap:12px;font-size:14px}

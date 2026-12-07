@@ -1,0 +1,86 @@
+/* ส่วนที่ 5: หน้าตรวจเสียงและหน้าผลตรวจ (css/home.css)
+   ปุ่มอัดเสียง ที่วางไฟล์ เลขเปอร์เซ็นต์ แถบช่วงเสียง */
+
+
+/* .live = คลื่นเสียงสดตอนอัด   .timer = เวลาที่อัด */
+.live{display:block;width:100%;}
+
+/* ตัวเลขเวลาที่อัด (กลางหน้า) */
+.timer{line-height:1;text-align:center;margin-top:12px}
+
+/* .rec = ปุ่มกลมกดอัดเสียง */
+.rec{position:relative;border-radius:50%;display:grid;place-items:center;margin:28px auto 14px}
+
+/* ชี้ปุ่มอัด: พื้นเข้มขึ้นเล็กน้อย */
+.rec:hover{background:var(--surf)}
+
+/* ตอนกำลังอัด: ปุ่มเป็นสีแดง */
+.rec.on{border-color:var(--fake);}
+
+/* ตอนอัดมีวงกระเพื่อมรอบปุ่ม */
+.rec.on::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--fake);animation:ping 1.5s ease-out infinite}
+
+/* วงกระเพื่อมขยายออกแล้วจางหาย */
+@keyframes ping{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.2)}}
+
+/* .drop = ที่ลากไฟล์มาวาง */
+.drop{display:grid;place-items:center;gap:8px;text-align:center;border-radius:28px;padding:80px 16px;margin-top:32px;cursor:pointer;position:relative}
+
+/* ชี้ที่วางไฟล์: กรอบเข้มขึ้น */
+.drop:hover,.drop:focus-within{border-color:var(--ink)}
+
+/* ช่องเลือกไฟล์จริงซ่อนไว้ (ให้กดที่ที่วางไฟล์แทน) */
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+
+/* วงกลมหมุนตอนรอผล */
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* หน้าผลตรวจ   --c = สีของผล (เขียว = จริง แดง = สังเคราะห์) */
+
+/* กล่องผลตรวจ: ตั้งสีของผล (เขียว = เสียงจริง) */
+.res{--c:var(--real);}
+
+/* ผลสังเคราะห์: สีของผลเป็นแดง */
+.res.fake{--c:var(--fake)}
+
+/* .bignum = เลขเปอร์เซ็นต์ตัวใหญ่   .long = เลขยาว ลดขนาดลง */
+.bignum.long{font-size:clamp(72px,21vw,120px)}
+
+/* เครื่องหมาย % เล็กกว่าตัวเลข */
+.bignum small{font-size:.26em;letter-spacing:0;margin-left:.08em}
+
+/* เครื่องเล่นเสียงเต็มความกว้าง */
+audio{display:block;width:100%;height:36px;margin-top:28px}
+
+/* คลื่นเสียงของไฟล์ที่ตรวจ */
+canvas#wave{display:block;width:100%;height:88px}
+
+/* .segs = แถบสีแบ่งช่วงเสียง */
+.segs{display:flex;gap:4px;margin-top:14px}
+
+/* ช่องของแต่ละช่วงเสียง */
+.sg{min-width:0}
+
+/* แท่งสีของช่วงเสียง */
+.sg i{display:block;}
+
+/* ตัวเลขเปอร์เซ็นต์ใต้แท่ง */
+.sg span{display:block;margin-top:6px;font-size:12px;}
+
+/* เส้นเวลา 0:00 ถึงจบ ใต้แถบช่วงเสียง */
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+
+/* .choices = ปุ่มตอบว่าผลถูกหรือไม่ */
+.choices{display:flex;gap:12px;margin-top:16px}
+
+/* ปุ่ม ถูกต้อง / ไม่ถูกต้อง (สองปุ่มเท่ากัน) */
+.choice{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-weight:500}
+
+/* ชี้เมาส์: กรอบเข้มขึ้น */
+.choice:hover{border-color:var(--ink)}
+
+/* เลือก "ถูกต้อง": กรอบเขียว */
+.choice.yes.on{border-color:var(--real);color:var(--bg)}
+
+/* เลือก "ไม่ถูกต้อง": กรอบแดง */
+.choice.no.on{border-color:var(--fake);color:var(--bg)}

@@ -1,0 +1,65 @@
+/* ส่วนที่ 2: แถบบนและเมนู (css/layout.css)
+   แถบบน เมนูบนจอคอม เมนูล่างบนมือถือ */
+
+/* แถบบนสุด ติดขอบบนเวลาเลื่อนหน้า */
+.bar{position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+
+/* ข้างในแถบบน: กว้างสุด 960px อยู่กลาง เรียงแนวนอน */
+.bar>div{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:20px 24px}
+
+/* ชื่อระบบ + โลโก้ ชิดซ้าย */
+.brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:500;margin-right:auto}
+
+/* ป้ายเล็ก ๆ เช่น คำว่า Admin */
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 10px;color:var(--mute);font-weight:400}
+
+/* เมนูบนจอคอม */
+.nav{display:flex;gap:28px}
+
+/* ปุ่มเมนูบนจอคอม: ไม่มีกรอบ ตัวสีจาง */
+.nav button{border:0;background:none;color:var(--mute);padding:6px 0;border-bottom:2px solid transparent}
+
+/* เมนูบนจอคอมไม่โชว์ไอคอน */
+.nav button svg{display:none}
+
+/* ชี้เมาส์แล้วตัวเข้มขึ้น */
+.nav button:hover{color:var(--ink)}
+
+/* ชื่อผู้ใช้ ถ้ายาวเกินตัดเป็น ... */
+.nm{display:inline-block;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+
+/* ชื่อผู้ใช้ในเมนูล่าง ยาวเกินตัดเป็น ... */
+.dock .nm{max-width:7em}
+
+/* เมนูที่เปิดอยู่: ตัวเข้ม มีเส้นใต้ */
+.nav button.on{color:var(--ink);font-weight:500;border-color:var(--ink)}
+
+/* เมนูล่างของมือถือ ปกติซ่อนไว้ */
+.dock{display:none}
+
+/* ความกว้างเนื้อหา: ผู้ใช้ 560px แอดมิน 960px */
+.page{max-width:560px;margin:0 auto;padding:40px 24px 96px}
+
+/* หน้าแอดมินกว้างกว่า (960px) */
+.page.wide{max-width:960px}
+
+/* จอแคบ (มือถือ): ซ่อนเมนูบน แสดงเมนูล่างแทน */
+@media(max-width:720px){
+  /* มือถือ: ซ่อนเมนูบน */
+  .nav{display:none}
+
+  /* มือถือ: แถบบนบางลง */
+  .bar>div{padding:14px 20px}
+
+  /* มือถือ: เมนูล่างติดขอบล่างจอ */
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+
+  /* มือถือ: ปุ่มเมนูล่าง ไอคอนอยู่เหนือข้อความ */
+  .dock button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mute);font-size:12px;padding:6px 0}
+
+  /* มือถือ: เมนูที่เปิดอยู่ตัวเข้ม */
+  .dock button.on{color:var(--ink);font-weight:500}
+
+  /* มือถือ: ขอบหน้าแคบลง เว้นที่ล่างให้เมนู */
+  .page{padding:24px 20px 120px}
+}

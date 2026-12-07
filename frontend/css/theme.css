@@ -1,0 +1,132 @@
+/* ส่วนที่ 9: สีพาสเทล (css/theme.css)
+   ส่วนนี้ทับกฎข้างบนอีกที เพื่อใส่สี
+   แก้ข้างบนแล้วหน้าไม่เปลี่ยน ให้ดูกฎชื่อเดียวกันตรงนี้   อย่าสลับลำดับ */
+
+/* พื้นหลังไล่สีม่วงอ่อน */
+body{background:linear-gradient(180deg,var(--lilac) 0,var(--bg) 320px) no-repeat,var(--bg)}
+
+/* แถบบน: สีม่วงอ่อนโปร่งแสง */
+.bar{background:color-mix(in srgb,var(--lilac) 90%,transparent);backdrop-filter:blur(8px)}
+
+/* ปุ่มไม่มีเงา ชี้เมาส์แล้วสีเข้มขึ้น */
+.btn{box-shadow:none;transition:none}.btn:hover{background:color-mix(in srgb,var(--btn) 80%,var(--accent))}
+
+/* ปุ่มไม่ขยับตอนชี้หรือกด */
+.btn:hover,.btn:active{transform:none;box-shadow:none}
+
+/* ปุ่มจาง: พื้นอ่อน ไม่มีกรอบ */
+.btn.ghost{background:var(--surf);border:0}.btn.ghost:hover{background:var(--lilac)}
+
+/* ปุ่มกรอง: พื้นอ่อน ชี้เมาส์สีม่วงอ่อน */
+.chip{background:var(--surf);border-color:transparent}.chip:hover{background:var(--lilac);color:var(--ink)}
+
+/* ปุ่มกรองที่เลือก: พื้นม่วง */
+.chip.on{background:var(--btn);color:var(--on-btn);border-color:transparent}
+
+/* ป้าย Admin พื้นอ่อน */
+.tag{background:var(--surf);border-color:transparent}
+
+/* เส้นใต้เมนูหรือแท็บที่เลือกเป็นสีม่วง */
+.nav button.on,.seg2 button.on{border-color:var(--accent)}
+
+/* เส้นใต้ช่องกรอกสีม่วงจาง */
+.in{border-bottom-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+
+/* ตอนพิมพ์ เส้นใต้เป็นสีม่วงเข้ม */
+.in:focus{border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+
+/* ช่องความคิดเห็น: พื้นอ่อน ไม่มีกรอบ ตอนพิมพ์มีกรอบม่วง */
+textarea.in{background:var(--surf);border-color:transparent;box-shadow:none}textarea.in:focus{border-color:var(--accent);box-shadow:none}
+
+/* ที่วางไฟล์: พื้นสีพีช */
+.drop{background:var(--peach);border:0;color:var(--ink)}.drop:hover{background:color-mix(in srgb,var(--peach) 70%,var(--lilac))}
+
+/* ไอคอนอัปโหลดสีม่วง */
+.drop svg.i{color:var(--accent);border:0;padding:0;background:none;width:32px;height:32px}
+
+/* ปุ่มอัด: สีชมพู ตอนอัดเป็นสีแดง */
+.rec{background:var(--rose);border:0;color:var(--fake);width:120px;height:120px;box-shadow:none;transition:none}
+
+/* ชี้หรือกดปุ่มอัด: ไม่ขยับ สีชมพูเข้มขึ้น */
+.rec:hover,.rec:active{transform:none;box-shadow:none;background:color-mix(in srgb,var(--rose) 70%,var(--lilac))}
+
+/* ตอนอัด: ปุ่มพื้นแดง ไอคอนขาว */
+.rec.on{background:var(--fake);color:#fff}.rec svg.i{width:34px;height:34px}
+
+/* คลื่นเสียงสด: ไม่มีกรอบ สูง 84px */
+.live{background:none;border:0;border-radius:0;height:84px;margin-top:36px}
+
+/* ตัวเลขเวลา: ตัวบาง 72px */
+.timer{font-family:inherit;font-size:72px;font-weight:200}
+
+/* พื้นที่ตรวจเสียง: ไม่มีกรอบ */
+.stage{padding:0;background:none;border:0;box-shadow:none;margin-top:36px}
+
+/* แท็บในพื้นที่ตรวจเสียง: เส้นใต้บาง ๆ */
+.stage .seg2{background:none;padding:0;border:0;border-radius:0;border-bottom:1px solid var(--line);gap:28px}
+
+/* แท็บ: เส้นใต้บางทั้งแถว */
+.seg2{padding:0;border:0;border-radius:0;background:none;border-bottom:1px solid var(--line);gap:28px}
+
+/* ปุ่มแท็บ: ไม่มีกรอบ มีเส้นใต้ */
+.seg2 button{flex:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 0;margin-bottom:-1px;background:none;box-shadow:none}
+
+/* แท็บที่เลือก: เส้นใต้สีม่วง */
+.seg2 button.on{background:none;box-shadow:none;border-color:var(--accent);color:var(--ink)}
+
+/* พื้นหลังหน้าผล: เขียวอ่อน / ชมพูอ่อน */
+.res{background:color-mix(in srgb,var(--c) 12%,var(--bg));border:0;border-radius:32px;padding:28px 24px 24px;margin:36px -8px 0;box-shadow:none}
+
+/* แถวประวัติ: เขียวอ่อน = จริง ชมพู = สังเคราะห์ */
+.hrow{background:var(--surf);border:0;border-radius:22px;padding:18px 20px;margin-bottom:10px;box-shadow:none}
+
+/* แถวประวัติ: เขียวอ่อน = เสียงจริง ชมพูอ่อน = สังเคราะห์ */
+.hrow.real{background:var(--mint)}.hrow.fake{background:var(--rose)}
+
+/* รายการประวัติไม่มีเส้นล่าง */
+.hlist{border-bottom:0}
+
+/* กล่องความคิดเห็น: พื้นโปร่ง มุมมน */
+.cmt{background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:12px;padding:8px 12px}
+
+/* ปฏิทิน: เงานุ่ม ๆ */
+.cal{box-shadow:0 12px 40px rgba(60,40,110,.16);border-color:transparent}
+
+/* ปฏิทิน: วันที่เลือกพื้นม่วง ชี้เมาส์สีอ่อน วันนี้มีกรอบ */
+.day.sel{background:var(--btn);color:var(--on-btn)}.day:hover{background:var(--lilac)}.day.today{box-shadow:inset 0 0 0 1px var(--accent)}
+
+/* รูปโปรไฟล์: พื้นม่วงอ่อน */
+.avatar{background:var(--lilac)}
+
+/* เมนูล่างพื้นม่วงอ่อน เมนูที่เลือกตัวสีม่วง */
+.dock{background:color-mix(in srgb,var(--lilac) 90%,transparent)}.dock button.on{color:var(--accent)}
+
+/* ตัวเลขสถิติแต่ละอันคนละสี */
+.stats{border:0;gap:12px}
+
+/* ตัวเลขสถิติแต่ละอัน: พื้นมน ไม่มีเส้นคั่น */
+.stat,.stat:first-child{padding:20px 22px;border:0!important;border-radius:24px;background:var(--surf)}
+
+/* สีพื้นสถิติอันที่ 1-4: ฟ้า ชมพู เขียว ม่วง */
+.stats>:nth-child(1){background:var(--sky)}.stats>:nth-child(2){background:var(--rose)}.stats>:nth-child(3){background:var(--mint)}.stats>:nth-child(4){background:var(--lilac)}
+
+/* ไม่มีเส้นคั่นซ้าย */
+.stat+.stat{border-left:0}
+
+/* มือถือ: ปรับระยะในช่องสถิติ */
+@media(max-width:720px){.stat:nth-child(odd){padding-left:22px}.stat:nth-child(n+3){border-top:0}}
+
+/* .rf = สังเคราะห์ (แดง)   .rr = เสียงจริง (เขียว) */
+.ratio .rf{background:var(--fake)}.ratio .rr{background:var(--real)}
+
+/* ระยะห่างระหว่างส่วนของหน้า */
+.card{margin-top:44px}
+
+/* เลขเกณฑ์ตัวใหญ่ ตัวบาง */
+.thbig{font-family:inherit;font-weight:200;color:var(--ink);-webkit-text-stroke:0;text-shadow:none;margin-top:20px}
+
+/* ข้อความผิดพลาดสีแดง ไม่มีกรอบ */
+.err{background:none;border:0;padding:0;color:var(--fake);border-radius:0}
+
+/* ข้อความสำเร็จสีเขียว ไม่มีกรอบ */
+.ok{background:none;border:0;padding:0;color:var(--real)}

@@ -1,0 +1,53 @@
+/* ส่วนที่ 1: พื้นฐาน (css/base.css)
+   สี ฟอนต์ ขนาดตัวอักษร ทั้งโหมดสว่างและโหมดมืด */
+
+/* สีทั้งเว็บอยู่ตรงนี้ อยากเปลี่ยนสีให้แก้ที่นี่ */
+:root{--bg:#FCFAFF;--surf:#F3EFFC;--line:#E6DFF5;--ink:#2E2A44;--mute:#7E789A;--accent:#8E7CE0;--real:#2E9E78;--fake:#E0626F;--btn:#D3C7F8;--on-btn:#2E2A44;--sky:#D8EDFA;--rose:#FADDE1;--mint:#D6F0E5;--lilac:#E4DCFB;--peach:#FDE6D5;color-scheme:light}
+
+/* สีของโหมดมืด */
+@media (prefers-color-scheme:dark){:root{--bg:#171424;--surf:#221E34;--line:#352F4D;--ink:#EFEBFA;--mute:#A9A2C4;--accent:#B5A6FF;--real:#6FD3A8;--fake:#FF8D98;--btn:#4A3F82;--on-btn:#F3F0FF;--sky:#1F3A4D;--rose:#4A2A33;--mint:#1F4236;--lilac:#3A3066;--peach:#4A3427;color-scheme:dark}}
+
+/* ค่าเริ่มต้นของทั้งหน้า */
+*{box-sizing:border-box}
+
+/* กันมือถือขยายตัวอักษรเอง */
+html{-webkit-text-size-adjust:100%}
+
+/* พื้นหน้า สีตัวอักษร ฟอนต์ IBM Plex Sans Thai ขนาด 16px */
+body{margin:0;color:var(--ink);font:400 16px/1.75 'IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif}
+
+/* ตัวหนา */
+b,strong{font-weight:500}
+
+/* หัวข้อทุกระดับ: ไม่มีระยะขอบ บรรทัดแน่น */
+h1,h2,h3{margin:0;line-height:1.35}
+
+/* ขนาดหัวข้อ: h1 ปรับตามความกว้างจอ h2 24px h3 18px */
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:24px}h3{font-size:18px;}
+
+/* ย่อหน้าไม่มีระยะขอบ */
+p{margin:0}
+
+/* ปุ่มใช้ฟอนต์เดียวกับหน้า เมาส์ชี้เป็นรูปมือ */
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ไอคอนทุกตัว: 22px วาดเป็นเส้น ไม่ระบายสีข้างใน */
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ตัวเลขกว้างเท่ากัน ไม่ขยับเวลาเลขเปลี่ยน */
+.num{font-variant-numeric:tabular-nums}
+
+/* .mute = ตัวสีจาง   .small = ตัวเล็ก   .center = ตรงกลาง */
+.mute{color:var(--mute)}.small{font-size:14px}.center{text-align:center}
+
+/* เส้นกรอบตอนกด Tab */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* .row = เรียงในแนวนอน */
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+
+/* .err = ข้อความผิดพลาด (แดง)   .ok = ข้อความสำเร็จ (เขียว) */
+.err{margin-top:14px}
+
+/* ข้อความสำเร็จ: ไอคอนกับข้อความเรียงข้างกัน */
+.ok{margin-top:14px;display:flex;gap:8px;align-items:center}

@@ -1,0 +1,61 @@
+/* ส่วนที่ 6: หน้าประวัติและปฏิทิน (css/history.css)
+   รายการประวัติ ปฏิทินเลือกวัน */
+
+/* รายการประวัติทั้งหมด */
+.hlist{margin-top:24px;}
+
+/* .hrow = รายการประวัติ 1 แถว */
+.hrow{--c:var(--real);display:grid;grid-template-columns:auto 1fr auto auto;gap:16px;align-items:start;}
+
+/* แถวผลสังเคราะห์: สีแดง */
+.hrow.fake{--c:var(--fake)}
+
+/* จุดสีหน้าแถว (กลม) */
+.hrow .dot{border-radius:50%;}
+
+/* ข้อความกลางแถว: ตัดบรรทัดเมื่อยาว */
+.hrow .g{min-width:0;overflow-wrap:anywhere}
+
+/* เปอร์เซ็นต์ชิดขวา */
+.hrow .sc{text-align:right}
+
+/* เปอร์เซ็นต์ตัวใหญ่ท้ายแถว สีตามผล */
+.bigpct{line-height:1.1;color:var(--c)}
+
+/* .cmt = ความคิดเห็นของผู้ใช้ */
+.cmt{margin-top:10px;font-size:14px;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* .dbg = ข้อมูลดิบไว้ debug (ใส่ ?debug ท้ายลิงก์) */
+.dbg{margin-top:16px;padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:12px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* มือถือ: แถวประวัติเหลือ 3 ช่อง (ปุ่มไอคอนย้ายลงแถวสอง) */
+@media(max-width:560px){.hrow{grid-template-columns:auto 1fr auto}.hrow .iconbtn{grid-column:3;grid-row:2;justify-self:end}}
+
+/* ปฏิทิน */
+
+/* ที่ครอบปุ่มเลือกวันกับปฏิทินที่เด้งออกมา */
+.datewrap{position:relative}
+
+/* .cal = ปฏิทินที่เด้งใต้ปุ่มเลือกวัน */
+.cal{position:absolute;top:calc(100% + 8px);left:0;z-index:6;width:300px;max-width:calc(100vw - 40px);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:16px}
+
+/* หัวปฏิทิน: ปุ่มเดือนก่อน/ถัดไป + ชื่อเดือน */
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+
+/* ตารางวันในปฏิทิน 7 ช่อง (อา-ส) */
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+
+/* ชื่อวัน (อา จ อ ...) */
+.calg i{font-style:normal;color:var(--mute);font-size:13px;padding:4px 0}
+
+/* ปุ่มวันที่แต่ละวัน */
+.day{border:0;background:none;border-radius:999px;min-height:36px;color:var(--ink)}
+
+/* วันที่เลือกอยู่: ตัวหนา */
+.day.sel{font-weight:500}
+
+/* ปุ่มด้านล่างปฏิทิน (วันนี้ / ล้างวันที่) */
+.calf{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+
+/* มือถือ: ปฏิทินเด้งกลางจอ */
+@media(max-width:720px){.cal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,90vw)}}

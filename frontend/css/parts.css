@@ -1,0 +1,77 @@
+/* ส่วนที่ 3: ปุ่มและช่องกรอก (css/parts.css)
+   ปุ่ม ช่องกรอก ป้ายผล แท็บ ปุ่มกรอง */
+
+/* .card = แต่ละส่วนของหน้า มีเส้นคั่นด้านบน */
+.card{padding-top:28px;border-top:1px solid var(--line)}
+
+/* .btn = ปุ่ม   .ghost = จาง   .sm = เล็ก   .block = เต็มความกว้าง */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--btn);color:var(--on-btn);font-weight:500}
+
+/* ปุ่มเต็มความกว้าง */
+.btn.block{width:100%}
+
+/* ปุ่มแบบจาง */
+.btn.ghost{color:var(--ink);}
+
+/* ชี้เมาส์: กรอบเข้มขึ้น */
+.btn.ghost:hover{border-color:var(--ink)}
+
+/* ปุ่มเล็ก */
+.btn.sm{min-height:36px;padding:0 18px;font-size:14px}
+
+/* .in = ช่องกรอก */
+.in{width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit}
+
+/* ตอนพิมพ์ในช่อง: เอากรอบเดิมของเบราว์เซอร์ออก */
+.in:focus{outline:none;}
+
+/* ช่องพิมพ์หลายบรรทัด: มีกรอบมุมมน ลากขยายความสูงได้ */
+textarea.in{min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+
+/* ชื่อช่อง + ช่องกรอก */
+label.f{display:block;margin-top:20px;color:var(--mute);font-size:14px}
+
+/* ช่องกรอกในฟอร์ม: ตัวเข้ม 16px */
+label.f .in{margin-top:2px;color:var(--ink);font-size:16px}
+
+/* .pill = ป้ายบอกผล (เขียว = เสียงจริง แดง = สังเคราะห์) */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);}
+
+/* จุดกลมเล็กหน้าป้ายผล */
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* ป้ายเสียงจริงสีเขียว ป้ายสังเคราะห์สีแดง */
+.pill.real{color:var(--real)}.pill.fake{color:var(--fake)}
+
+/* .seg2 = แท็บ เช่น บันทึกเสียง / อัปโหลดไฟล์ */
+.seg2{display:flex;}
+
+/* ปุ่มแท็บ: ตัวสีจาง */
+.seg2 button{color:var(--mute);}
+
+/* แท็บที่เลือก: ตัวหนา */
+.seg2 button.on{font-weight:500;}
+
+/* .chip = ปุ่มกรอง (.on = อันที่เลือกอยู่) */
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:28px}
+
+/* ปุ่มกรอง: ขอบมน กรอบบาง */
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 16px;color:var(--mute)}
+
+/* ไอคอนในปุ่มกรองเล็กลง (18px) */
+.chip svg.i{width:18px;height:18px}
+
+/* ชี้เมาส์: กรอบเข้มขึ้น */
+.chip:hover{border-color:var(--ink);}
+
+/* ปุ่มกรองที่เลือกอยู่: ตัวหนา */
+.chip.on{font-weight:500}
+
+/* ข้อความตอนไม่มีรายการ */
+.empty{text-align:center;padding:64px 16px;color:var(--mute)}
+
+/* ปุ่มไอคอนเล็ก เช่น ถังขยะ */
+.iconbtn{border:0;background:none;color:var(--mute);padding:6px;border-radius:10px}
+
+/* ชี้ปุ่มไอคอนแล้วเป็นสีแดง */
+.iconbtn:hover{color:var(--fake)}
