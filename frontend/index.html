@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- บรรทัดบนสุด: บอกเบราว์เซอร์ว่านี่คือหน้าเว็บ HTML5 -->
+<!-- บอกว่าเนื้อหาเป็นภาษาไทย (ช่วยเครื่องอ่านหน้าจอและการแปลอัตโนมัติ) -->
+<html lang="th">
+<head>
+<!-- ให้อ่านตัวอักษรแบบ UTF-8 ภาษาไทยจะได้ไม่เพี้ยน -->
+<meta charset="utf-8">
+<!-- ให้หน้าเว็บกว้างเท่าจอมือถือ ไม่ย่อเล็กเหมือนหน้าคอม -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- สีแถบเบราว์เซอร์บนมือถือตอนใช้โหมดสว่าง (ตรงกับสีพื้นของแอป) -->
+<meta name="theme-color" content="#FCFAFF" media="(prefers-color-scheme: light)">
+<!-- สีแถบเบราว์เซอร์บนมือถือตอนใช้โหมดมืด -->
+<meta name="theme-color" content="#171424" media="(prefers-color-scheme: dark)">
+<!-- ชื่อที่ขึ้นบนแท็บของเบราว์เซอร์ -->
+<title>ระบบตรวจสอบเสียงสังเคราะห์ภาษาไทย</title>
+<!-- ต่อเน็ตไปหา Google Fonts ไว้ล่วงหน้า ฟอนต์จะโหลดเร็วขึ้น -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- ต่อไปยังที่เก็บไฟล์ฟอนต์ไว้ล่วงหน้าอีกจุด -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- โหลดฟอนต์ IBM Plex Sans Thai (ต้องมีเน็ต ถ้าไม่มีเน็ตจะใช้ฟอนต์สำรอง) -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@200;300;400;500&display=swap" rel="stylesheet">
+<!-- หัวข้อต่อไปนี้คือไฟล์ CSS ทั้งหมดของหน้าตา เรียงตามลำดับโหลด -->
+<!-- ไฟล์ CSS: พื้นฐาน: สี ฟอนต์ ขนาดตัวอักษร (โหลดตามลำดับ ไฟล์หลังทับไฟล์ก่อนได้) -->
+<link rel="stylesheet" href="css/base.css">
+<!-- ไฟล์ CSS: แถบบนและเมนู (โหลดตามลำดับ ไฟล์หลังทับไฟล์ก่อนได้) -->
+<link rel="stylesheet" href="css/layout.css">
+<!-- ไฟล์ CSS: ปุ่มและช่องกรอกที่ใช้ซ้ำ (โหลดตามลำดับ ไฟล์หลังทับไฟล์ก่อนได้) -->
+<link rel="stylesheet" href="css/parts.css">
+<!-- ไฟล์ CSS: หน้าล็อกอิน (โหลดตามลำดับ ไฟล์หลังทับไฟล์ก่อนได้) -->
+<link rel="stylesheet" href="css/login.css">
+<!-- ไฟล์ CSS: หน้าตรวจเสียงและผลตรวจ (โหลดตามลำดับ ไฟล์หลังทับไฟล์ก่อนได้) -->
+<link rel="stylesheet" href="css/home.css">
+<!-- ไฟล์ CSS: ประวัติและปฏิทิน (โหลดตามลำดับ ไฟล์หลังทับไฟล์ก่อนได้) -->
+<link rel="stylesheet" href="css/history.css">
+<!-- ไฟล์ CSS: หน้าข้อมูลผู้ใช้ (โหลดตามลำดับ ไฟล์หลังทับไฟล์ก่อนได้) -->
+<link rel="stylesheet" href="css/profile.css">
+<!-- ไฟล์ CSS: หน้าแอดมิน (โหลดตามลำดับ ไฟล์หลังทับไฟล์ก่อนได้) -->
+<link rel="stylesheet" href="css/admin.css">
+<!-- ไฟล์ CSS: สีพาสเทลทับอีกชั้น (โหลดตามลำดับ ไฟล์หลังทับไฟล์ก่อนได้) -->
+<link rel="stylesheet" href="css/theme.css">
+<!-- ไฟล์ CSS: ของที่เพิ่มทีหลัง (โหลดตามลำดับ ไฟล์หลังทับไฟล์ก่อนได้) -->
+<link rel="stylesheet" href="css/extras.css">
+<!-- จบส่วนหัว: ตั้งค่า ฟอนต์ และไฟล์หน้าตา -->
+</head>
+<!-- ส่วนที่แสดงบนหน้าจอเริ่มตรงนี้ -->
+<body>
+<!-- กล่องว่างกล่องเดียว JS วาดทุกหน้า (ล็อกอิน หน้าหลัก ประวัติ ฯลฯ) ลงในกล่องนี้ -->
+<div id="app"></div>
+<!-- ลำดับสคริปต์สำคัญ ห้ามสลับ: ไฟล์หลังใช้ของจากไฟล์ก่อนหน้า -->
+<script src="js/core/settings.js"></script>
+<script src="js/core/helpers.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/api.js"></script>
+<script src="js/core/data.js"></script>
+<script src="js/shared/parts.js"></script>
+<script src="js/shared/calendar.js"></script>
+<script src="js/core/render.js"></script>
+<script src="js/user/login.js"></script>
+<script src="js/user/home.js"></script>
+<script src="js/user/history.js"></script>
+<script src="js/user/profile.js"></script>
+<script src="js/admin/overview.js"></script>
+<script src="js/admin/detail.js"></script>
+<script src="js/admin/data.js"></script>
+<script src="js/core/load.js"></script>
+<script src="js/shared/feedback.js"></script>
+<script src="js/admin/users.js"></script>
+<script src="js/audio/store.js"></script>
+<script src="js/audio/play.js"></script>
+<script src="js/core/navigate.js"></script>
+<script src="js/audio/send.js"></script>
+<script src="js/audio/record.js"></script>
+<script src="js/events/click.js"></script>
+<script src="js/events/other.js"></script>
+<script src="js/core/start.js"></script>
+<!-- จบหน้าเว็บ: โค้ดทั้งหมดโหลดแล้วเริ่มทำงานที่ js/core/start.js (ไฟล์สุดท้าย) -->
+</body>
+</html>

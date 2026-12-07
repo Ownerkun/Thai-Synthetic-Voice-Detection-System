@@ -1,0 +1,353 @@
+/* ส่วนที่ 10: ของที่เพิ่มทีหลัง (css/extras.css)
+   หน้าล็อกอินแบบปัจจุบัน แบ่งหน้า กราฟรายวัน เลือกลบไฟล์ หน้าต่างยืนยัน
+   ส่วนนี้ก็ทับกฎข้างบนเช่นกัน */
+
+
+/* โลโก้แท่งเสียง */
+.logo{display:flex;align-items:center;gap:3px;height:24px;width:auto;border:0;background:none;box-shadow:none;transform:none}
+
+/* แท่งเสียงในโลโก้ (แต่ละแท่งกว้าง 2.5px สีม่วง) */
+.logo b{display:flex;align-items:center;gap:3px;height:24px}.logo i{width:2.5px;border-radius:2px;background:var(--accent)}
+
+/* ชื่อระบบ: ตัดบรรทัดระหว่างคำ ไม่ตัดกลางคำ */
+.nb{display:inline-block}.brand{font-family:inherit;min-width:0;line-height:1.3}.brand .tag{flex:none}@media(max-width:560px){.bar .brand{font-size:14px;gap:8px}}@media(min-width:561px){.bar .nav button{white-space:nowrap}.bar .brand{flex:1 1 200px}}
+
+/* หัวข้อใหญ่ของหน้าล็อกอิน */
+.hero{background:none;border:0;box-shadow:none;padding:0;display:block}
+
+/* หัวข้อและข้อความใต้หัวข้อของหน้าล็อกอิน */
+.hero h1{margin:6px 0 0}.hero p{color:var(--mute);margin:14px 0 28px}
+
+/* หน้าล็อกอิน: เต็มจอ เว้นล่างให้ลายแท่งเสียง */
+.login{display:block;max-width:none;min-height:100vh;padding:48px 24px 200px;position:relative;margin:0}
+
+/* หัวข้อกับฟอร์ม: กว้างสุด 400px อยู่กลาง */
+.login .hero,.login .lg{max-width:400px;margin:0 auto}.login .hero{margin-top:28px;text-align:left}
+
+/* ที่ใส่ฟอร์ม: อยู่เหนือลายพื้นหลัง */
+.lg{position:relative;z-index:1;margin-top:20px}
+
+/* ส่วนฟอร์ม: ไม่มีเส้นและกรอบ */
+.lg .card{margin-top:0;padding:0;border:0;box-shadow:none;background:none}
+
+/* ลายแท่งเสียงตกแต่งด้านล่างหน้าล็อกอิน */
+.login::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--accent) 22%,var(--bg)) 0 10px,transparent 10px 20px,color-mix(in srgb,var(--real) 22%,var(--bg)) 20px 30px,transparent 30px 44px,color-mix(in srgb,var(--fake) 20%,var(--bg)) 44px 54px,transparent 54px 70px);-webkit-mask:linear-gradient(0deg,#000,transparent);mask:linear-gradient(0deg,#000,transparent);pointer-events:none;opacity:.8}
+
+/* หัวผลตรวจ: คำว่า เสียงจริง/สังเคราะห์ + เลขใหญ่ */
+.reshead{display:block}.reshead>div{display:flex;flex-direction:column-reverse}
+
+/* คำตัดสิน (เป็นเสียงจริง/สังเคราะห์): ตัวหนา 26px */
+.vword{background:none;border:0;border-radius:0;box-shadow:none;transform:none;padding:0;font-family:inherit;font-size:26px;font-weight:500;margin-top:14px}
+
+/* เปอร์เซ็นต์ตัวใหญ่: ตัวบาง สีตามผล */
+.bignum{font-family:inherit;font-size:clamp(112px,34vw,200px);font-weight:200;color:var(--c);-webkit-text-stroke:0;text-shadow:none;letter-spacing:-.04em;line-height:.95;margin:0}
+
+/* เครื่องหมาย % ตัวเล็ก */
+.bignum small{-webkit-text-stroke:0;font-weight:300}
+
+/* ชื่อไฟล์ใต้ผล สีจาง */
+.resmeta{color:var(--mute);margin-top:4px;opacity:1}
+
+/* กล่องเตือน "มีบางช่วงที่น่าสงสัย" พื้นพีช */
+.warn{border:0;background:var(--peach);border-radius:12px}
+
+/* ส่วนคลื่นเสียง ไม่มีกรอบ */
+.scope{background:none;border:0;padding:0;border-radius:0;margin-top:28px}
+
+/* แท่งช่วงเสียง (สูง 6px) และตัวเลขใต้แท่ง */
+.sg i{border:0;height:6px;border-radius:3px}.sg span{text-align:left;font-weight:400;color:var(--mute)}
+
+/* ปุ่มถูกต้อง/ไม่ถูกต้อง: พื้นอ่อน ขอบมน */
+.choice{background:var(--surf);border:0;box-shadow:none;border-radius:999px;transition:none}
+
+/* ปุ่มไม่ขยับ ไม่มีเงา */
+.choice:hover,.choice.yes.on,.choice.no.on{transform:none;box-shadow:none}
+
+/* เลือกแล้ว: ถูกต้อง = เขียวอ่อน ไม่ถูกต้อง = ชมพูอ่อน */
+.choice.yes.on{background:var(--mint)}.choice.no.on{background:var(--rose)}
+
+/* จุดสีหน้าแถวประวัติ */
+.hrow .dot{width:10px;height:10px;border:0;background:var(--c);margin-top:10px;display:block}
+
+/* เปอร์เซ็นต์ท้ายแถวประวัติ: ตัวบาง 40px */
+.bigpct{font-family:inherit;font-weight:200;font-size:40px;-webkit-text-stroke:0}
+
+/* ป้ายผล: พื้นอ่อน เขียว = จริง ชมพู = สังเคราะห์ */
+.pill{border:0;background:var(--surf);padding:0 10px;margin:0 6px 4px 0;border-radius:999px}.pill.real{background:var(--mint)}.pill.fake{background:var(--rose)}
+
+/* กล่องความคิดเห็นไม่มีเส้นขอบ */
+.cmt{border:0}
+
+/* วงกลมหมุนตอนกำลังตรวจ */
+.stage.center::before{content:"";display:block;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);margin:20px auto;animation:sp 1s linear infinite}
+
+/* ตัวเลขสถิติตัวบาง 56px */
+.stat strong,.stat .k i{font-family:inherit}.stat strong{font-weight:200;font-size:56px}
+
+/* จุดสีเล็ก 8px */
+.stat .k i{border:0;width:8px;height:8px}
+
+/* เปอร์เซ็นต์ในรายการความคิดเห็นของแอดมิน */
+.pctbadge{font-family:inherit;font-weight:300;-webkit-text-stroke:0;font-size:28px}
+
+/* กล่อง "X% ของผู้ใช้บอกว่าผลถูกต้อง" พื้นพีช */
+.agree{background:var(--peach);border:0;border-radius:14px}.agree b{font-family:inherit;font-weight:500}
+
+/* ข้อความเล็กใต้ตัวเลขสถิติ */
+.stat .sub{border:0;border-radius:999px;padding:0 10px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+
+/* ช่องรหัสผ่าน (เว้นขวาให้ปุ่มรูปตา) */
+.pwd{position:relative;display:block}.pwd .in{padding-right:48px}
+
+/* .eye = ปุ่มรูปตา โชว์/ซ่อนรหัสผ่าน */
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;border-radius:10px;padding:5px;color:var(--mute);display:grid;place-items:center}
+
+/* ปุ่มตา: ชี้เมาส์หรือเปิดอยู่เป็นสีม่วง */
+.eye:hover,.eye.on{color:var(--accent)}
+
+/* ช่องรหัสผ่านในฟอร์ม ระยะเท่าช่องอื่น */
+label.f .pwd{margin-top:2px}label.f .pwd .in{margin-top:0}
+
+/* .susp = ช่วงที่น่าสงสัย กดแล้วเสียงข้ามไปช่วงนั้น */
+.susp{margin-top:18px}.suspt{font-size:14px;margin-bottom:8px}.suspl{display:flex;flex-wrap:wrap;gap:8px}.sch{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--fake);background:none;color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;line-height:1.5;cursor:pointer}.sch.hi{background:color-mix(in srgb,var(--fake) 24%,transparent)}.sch:hover{background:color-mix(in srgb,var(--fake) 16%,transparent)}.sch span{color:var(--fake)}
+
+/* .admfoot = ลิงก์เล็กใต้ฟอร์มล็อกอิน (ไปหน้าผู้ดูแล)   .linkbtn = ปุ่มหน้าตาเหมือนลิงก์ */
+.admfoot{text-align:center;margin-top:26px}.admfoot .linkbtn{font-size:12px;opacity:.6;text-decoration:none}.admfoot .linkbtn:hover{opacity:1;text-decoration:underline}
+
+/* ปุ่มหน้าตาเหมือนลิงก์ (ขีดเส้นใต้) */
+.linkbtn{border:0;background:none;padding:0;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px}.linkbtn:hover{color:var(--accent)}
+
+/* .pl = ตัวเล่นเสียงในประวัติ */
+.pl{margin-top:8px}.pl audio{margin-top:0;height:36px;min-width:220px}.pl .nofile{margin-top:6px;max-width:260px}
+
+/* เครื่องเล่นเสียงขอบมน */
+audio{border-radius:999px}
+
+/* ป้ายใช้ฟอนต์เดียวกับหน้า */
+.tag{font-family:inherit}
+
+/* หัวข้อตัวบาง (h3 ตัวหนา) */
+h1,h2,h3{font-family:inherit;font-weight:300}h3{font-weight:500}
+
+/* ถ้าเครื่องตั้งให้ลดการเคลื่อนไหว: ปิดแอนิเมชันทั้งหมด */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+/* .qd = แบบสอบถามเพิ่มเติม (พับ/กางได้) */
+.qd{margin-top:22px}.qd summary{cursor:pointer;font-weight:500;padding:10px 0}
+
+/* คำถามในแบบสอบถาม และหัวคำถาม */
+.qd .q{border:0;padding:0;margin:18px 0 0;min-width:0}.qd legend{padding:0;font-weight:500;margin-bottom:6px}
+
+/* ปุ่มตัวเลือกในแบบสอบถามชิดขึ้น */
+.chips.tight{margin-top:8px}
+
+/* .tg = ป้ายสรุปคำตอบแบบสอบถาม */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tg{font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:999px;padding:2px 10px}
+
+/* ตัวหนังสือในปุ่มที่เลือกเป็นสีเข้ม */
+.choice.yes.on,.choice.no.on{color:var(--ink)}
+
+/* ป้ายสรุปคำตอบในตาราง: พื้นอ่อน */
+.tw .tg{background:var(--surf)}
+
+/* ช่องค้นหาผู้ใช้ */
+.usearch{display:inline-flex;gap:8px;align-items:center;margin-left:auto}.usearch .in{min-height:36px;width:200px}
+
+/* เลือกช่วงวันของกราฟ หน้ารายละเอียด หน้าสรุปผู้ใช้ */
+
+/* ช่องใส่เลขเกณฑ์ ตัวใหญ่ ไม่มีกรอบ ซ่อนลูกศรขึ้นลง */
+input.thbig{width:100%;background:none;border:0;outline:none;padding:0;color:inherit;font-family:inherit;-moz-appearance:textfield}input.thbig::-webkit-inner-spin-button,input.thbig::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+/* ช่องเลือกวันเริ่ม-สิ้นสุดของกราฟ */
+.drcust{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-top:16px}.drcust label{font-size:14px;color:var(--mute);display:grid;gap:2px}.drcust .in{min-height:40px;width:auto}
+
+/* ข้อความสรุปใต้กราฟ */
+.drsum{margin-top:10px}
+
+/* ปุ่มย้อนกลับ */
+.back{margin-bottom:14px}.back svg.i{width:18px;height:18px}
+
+/* ลิงก์อีเมลในตาราง: ตัวเข้ม */
+.tw .linkbtn{color:var(--ink);text-decoration-color:var(--line)}.tw .linkbtn:hover{color:var(--accent)}
+
+/* ป้ายช่วงน่าสงสัยในหน้าแอดมิน กดไม่ได้ */
+.sch.static{cursor:default}
+
+/* ปุ่มแบ่งหน้า */
+
+/* แถวปุ่มเลขหน้า อยู่กลางหน้า */
+.pager{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:28px;margin-bottom:110px}
+
+/* ปุ่มเลขหน้า */
+.pgb{min-width:40px;min-height:40px;padding:0 12px;border:0;border-radius:999px;background:var(--surf);color:var(--ink);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+
+/* ปุ่มเลขหน้า: ชี้เมาส์สีอ่อน หน้าที่เปิดอยู่พื้นม่วง ปิดใช้งานจาง */
+.pgb:hover:not(:disabled){background:var(--lilac)}.pgb.on{background:var(--btn);color:var(--on-btn)}.pgb:disabled{opacity:.4;cursor:default}
+
+/* ลูกศรในปุ่มเลขหน้า และจุดไข่ปลา ... */
+.pgb svg.i{width:16px;height:16px}.pgd{color:var(--mute);padding:0 2px}
+
+/* หัวข้อ "รายการตรวจ" */
+.ovh{font-size:17px;font-weight:400;margin:36px 0 4px}
+
+/* ช่องเลือกโมเดล/เกณฑ์/ผลตอบรับ (หน้าประวัติแอดมิน) */
+.selrow{flex-wrap:wrap;margin-top:14px}.selrow label{display:grid;gap:4px;font-size:13px;color:var(--mute);min-width:180px}.selrow select{padding:8px 10px}
+
+/* กราฟแท่งรายวัน (แอดมิน) 1 แท่ง = 1 วัน กดแท่งเพื่อดูไฟล์ของวันนั้น */
+.chartw{overflow-x:auto;margin-top:20px;padding-bottom:6px}
+
+/* กราฟแท่งรายวัน (แถวของแท่งทั้งหมด) */
+.chart2{display:flex;gap:8px;padding:0 4px}
+
+/* .av = รูปโปรไฟล์วงกลมเล็ก   .acct = ปุ่มบัญชีมุมขวาบน */
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;overflow:hidden;flex:none;background:color-mix(in srgb,var(--accent) 38%,var(--bg));color:var(--ink);font-weight:500;font-size:14px;line-height:1}
+
+/* รูปในวงกลมโปรไฟล์เล็ก ครอบให้พอดี */
+.av img{width:100%;height:100%;object-fit:cover}
+
+/* รูปโปรไฟล์ในเมนู */
+.nav button .av{display:inline-grid}
+
+/* ปุ่มบัญชีมุมขวาบน (รูป + ชื่อ) */
+.bar .acct{display:flex;align-items:center;gap:8px;padding:4px 16px 4px 4px;border-radius:999px;border:0;background:color-mix(in srgb,var(--accent) 16%,var(--bg));color:var(--ink);cursor:pointer;flex:none;margin-left:24px;white-space:nowrap}
+
+/* ชี้เมาส์: พื้นเข้มขึ้น */
+.bar .acct:hover{background:color-mix(in srgb,var(--accent) 24%,var(--bg))}
+
+/* หน้าบัญชีเปิดอยู่: มีกรอบม่วง */
+.bar .acct.on{box-shadow:0 0 0 2px var(--accent)}
+
+/* รูปโปรไฟล์ในเมนูล่าง ขนาดเล็กลง */
+.dock .av{width:26px;height:26px;font-size:13px}
+
+/* เมนูบัญชีที่เปิดอยู่: รูปมีกรอบม่วง */
+.dock button.on .av{box-shadow:0 0 0 2px var(--accent)}
+
+/* มือถือ: ปุ่มบัญชีเหลือแต่รูป */
+@media(max-width:720px){.bar .acct{padding:0;background:none;margin-left:12px}.bar .acct .nm{display:none}.bar .acct .av{width:32px;height:32px}}
+
+/* แท่งกราฟแต่ละวัน (กดได้) */
+.chart2>button{font:inherit;border:0;background:none;padding:0;cursor:pointer;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute)}
+
+/* วันที่ไม่มีข้อมูล กดไม่ได้ */
+.chart2>button:disabled{cursor:default}
+
+/* รางของแท่ง (พื้นหลังแท่ง สูง 140px) */
+.chart2 .pl{flex-direction:row;justify-content:flex-start;height:140px;width:100%;max-width:44px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,var(--bg));display:flex;align-items:flex-end;overflow:hidden;border-bottom:0;transition:transform .15s}
+
+/* แท่งสีม่วงไล่เฉด สูงตามจำนวนที่ตรวจ */
+.chart2 .pl i{display:block;width:100%;max-width:none;border-radius:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 55%,var(--bg)),var(--accent))}
+
+/* แท่งของวันนี้: สีเข้มกว่า */
+.chart2>button.today .pl i{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--ink)))}
+
+/* ชี้แท่งแล้วลอยขึ้นเล็กน้อย */
+.chart2>button:not(:disabled):hover .pl{transform:translateY(-3px)}
+
+/* กด Tab โดนแท่ง: มีกรอบ */
+.chart2>button:focus-visible .pl{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ตัวเลขจำนวนใต้แท่ง */
+.chart2>button b{margin:0;font-size:16px;font-weight:600;line-height:22px;color:var(--ink)}
+
+/* จำนวน 0: ตัวเลขสีจาง */
+.chart2>button.z b{color:color-mix(in srgb,var(--mute) 60%,var(--bg));font-weight:400}
+
+/* วันที่ใต้แท่ง */
+.chart2>button span{margin:0;font-size:13px;height:18px;line-height:18px;color:var(--mute);white-space:nowrap}
+
+/* วันที่ของวันนี้ตัวหนา */
+.chart2>button.today span{color:var(--ink);font-weight:600}
+
+/* .hd2 = หัวข้อหน้าประวัติ   .ib = ปุ่มเล็ก   .cb = ช่องติ๊กเลือกไฟล์ที่จะลบ */
+.hd2{display:flex;align-items:center;justify-content:space-between;gap:12px}.hd2 h1{margin:0;flex:1;min-width:0;text-wrap:balance}
+
+/* แถวปุ่ม "ล้างไฟล์เสียง" ชิดขวา */
+.clrw{display:flex;justify-content:flex-end;margin-top:12px}
+
+/* ปุ่มเล็กพื้นอ่อน (เช่น ล้างไฟล์เสียง ยกเลิก) */
+.ib{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 16px;background:var(--surf);color:var(--ink);font-size:14px;cursor:pointer;white-space:nowrap}.ib svg{width:16px;height:16px}
+
+/* ช่องติ๊กเลือกไฟล์ที่จะลบ */
+.cb{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;display:inline-grid;place-items:center;color:#fff;margin-top:4px}.cb.on{background:var(--accent);border-color:var(--accent)}.cb svg{width:14px;height:14px}
+
+/* แถวที่ไม่มีไฟล์เสียงตอนเลือกลบ: จาง และซ่อนช่องติ๊ก */
+.hrow.nosel{opacity:.45}.hrow.nosel .cb{visibility:hidden}
+
+/* แถว "เลือกทั้งหมด" + ปุ่มยกเลิก */
+.selrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 4px}.selrow .selall{padding:0}
+
+/* ปุ่ม "เลือกทั้งหมด" */
+.selall{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--mute);font-size:14px;padding:16px 0 4px;cursor:pointer}
+
+/* .selbar = แถบล่างบอกจำนวนที่เลือก + ปุ่มลบ */
+.selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;width:min(560px,calc(100% - 32px));z-index:8;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+
+/* ปุ่ม "ลบไฟล์เสียงที่เลือก" สีแดงอ่อน ปิดใช้งานเมื่อยังไม่เลือก */
+.selbar .danger{border:0;background:none;color:#ffb3bb;font-size:15px;cursor:pointer}.selbar .danger:disabled{opacity:.4;cursor:default}
+
+/* มือถือ: แถบล่างยกสูงขึ้นให้พ้นเมนูล่าง */
+@media(max-width:720px){.selbar{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
+/* .scrim = พื้นมืดหลังหน้าต่างยืนยัน   .modal = หน้าต่างยืนยัน   .toast2 = ข้อความเด้งสั้น ๆ */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(46,42,68,.45);display:grid;place-items:center;padding:20px}
+
+/* หน้าต่างยืนยัน: พื้นขาว มุมมน กว้างสุด 420px */
+.modal{background:var(--bg);border-radius:20px;padding:24px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(60,40,120,.3)}
+
+/* หัวข้อและข้อความในหน้าต่างยืนยัน */
+.modal h3{margin:0 0 8px;font-size:18px}.modal p{margin:0 0 18px;line-height:1.6}.modal b{color:var(--ink)}
+
+/* ปุ่มในหน้าต่างยืนยัน (ชิดขวา) และปุ่มลบสีแดง */
+.modal .mbtn{display:flex;gap:10px;justify-content:flex-end}.btn.danger{background:var(--fake);color:#fff}
+
+/* ข้อความเด้งสั้น ๆ ที่ล่างจอ */
+.toast2{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:25;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;font-size:14px;max-width:calc(100% - 32px)}
+
+/* มือถือ: ข้อความเด้งยกสูงขึ้นให้พ้นเมนูล่าง */
+@media(max-width:720px){.toast2{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
+/* .plr = ตัวเล่นเสียง + ปุ่มถังขยะ */
+.plr .adel{padding:8px;background:color-mix(in srgb,var(--fake) 10%,transparent);color:var(--fake);border-radius:50%;display:inline-grid;place-items:center}
+
+/* ไอคอนถังขยะ 18px */
+.plr .adel svg{width:18px;height:18px}
+
+/* ตัวเล่นเสียง + ถังขยะ อยู่แถวเดียวกัน */
+.plr{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;max-width:100%}
+
+/* ตัวเล่นเสียงยืดตามที่ว่าง กว้างสุด 320px */
+.plr audio{flex:1 1 auto;min-width:0;width:100%;max-width:320px}
+
+/* ปุ่มถังขยะไม่หดขนาด */
+.plr .adel{flex:none}
+
+/* ปุ่มชนิดอื่น: .again ตรวจไฟล์อื่น   .outr ออกจากระบบ   .lite จาง   .danger ลบ */
+.btn.again{display:inline-flex;width:auto;padding:12px 28px;border-radius:999px;background:color-mix(in srgb,var(--accent) 82%,#2E2A44);color:#fff;box-shadow:none}
+
+/* ปุ่ม "ตรวจสอบไฟล์อื่น": ชี้เมาส์สีเข้มขึ้น */
+.btn.again:hover{background:color-mix(in srgb,var(--accent) 68%,#2E2A44)}
+
+/* ปุ่มออกจากระบบ: กรอบแดง พื้นแดงอ่อน */
+.btn.outr{background:color-mix(in srgb,var(--fake) 10%,var(--bg));color:var(--fake);border:1.5px solid var(--fake);box-shadow:none}
+
+/* ชี้เมาส์: พื้นแดงเข้มขึ้น */
+.btn.outr:hover{background:color-mix(in srgb,var(--fake) 18%,var(--bg))}
+
+/* ปุ่มสีม่วงอ่อน (ปุ่มส่งความคิดเห็น) */
+.btn.lite{background:color-mix(in srgb,var(--accent) 13%,var(--bg));color:var(--ink);box-shadow:none}
+
+/* ชี้เมาส์: เข้มขึ้น */
+.btn.lite:hover{background:color-mix(in srgb,var(--accent) 22%,var(--bg))}
+
+/* .outb = ปุ่มออกจากระบบบนแถบบน */
+.bar .outb{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:0;background:color-mix(in srgb,var(--fake) 12%,var(--bg));color:var(--fake);margin-left:20px;cursor:pointer;white-space:nowrap;flex:none;font:inherit}
+
+/* ชี้ปุ่มออกจากระบบ: พื้นแดงเข้มขึ้น */
+.bar .outb:hover{background:color-mix(in srgb,var(--fake) 20%,var(--bg))}
+
+/* ไอคอนปุ่มออกจากระบบ 16px */
+.bar .outb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* มือถือ: ปุ่มออกจากระบบเหลือแต่ไอคอนกลม */
+@media(max-width:720px){.bar .outb{padding:0;width:38px;height:38px;justify-content:center;margin-left:8px}.bar .outb span{display:none}.bar .outb svg{width:18px;height:18px}}
